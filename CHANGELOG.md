@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 * data directory selection logic is slightly modified, and will choose one of the following (in this order): `data_folder` (argument), `$SENPY_DATA` or `$CWD`
 * Installed plugin requirements are checked with `importlib.metadata` and PEP 508 specifiers instead of the deprecated `pkg_resources` API. Setuptools no longer needs to be pinned below version 81.
+* The optional WordNet-Affect plugin locates its local WordNet 1.6 data through NLTK's configured data paths, including with current NLTK path validation.
 
 ## [1.0.6]
 ### Fixed
