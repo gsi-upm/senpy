@@ -56,6 +56,11 @@ Compatibility
 Senpy should run on any major operating system.
 Its code is pure Python, and the only limitations are imposed by its dependencies (e.g., nltk, pandas).
 
+Senpy reads installed plugin dependency metadata through Python's
+``importlib.metadata`` API (with the ``importlib-metadata`` backport on Python
+3.7). It does not require ``setuptools``' deprecated ``pkg_resources`` API,
+so installing Senpy no longer requires pinning an older setuptools release.
+
 Currently, the CI/CD pipeline tests the code on:
 
 * GNU/Linux with Python versions 3.7+ (3.10+ recommended for all plugins)
@@ -98,7 +103,22 @@ Testing
 .. code:: bash
 
 
-    make test
+    python -m pip install -r requirements.txt -r test-requirements.txt
+    python -m pytest
+
+``test-requirements.txt`` includes the ``noop`` package used by the plugin
+installation test; install it before running the suite. The tests for optional
+emotion plugins also need external resources: the DepecheMood plugin downloads
+its English lexicon from the DepecheMood GitHub repository
+(https://github.com/marcoguerini/DepecheMood). The upstream README limits use
+to research and asks users to cite its publications; Senpy does not bundle the
+lexicon. The WNAffect plugin needs WordNet-Affect and WordNet data. Install
+these resources before running the full suite; their sources and setup commands
+are documented in each plugin's README. NLTK resources must be installed in a
+user-owned data directory and available through ``NLTK_DATA`` when needed.
+
+The CI job that exercises the optional evaluation plugins also installs
+``extra-requirements.txt`` before running the suite.
 
 Running
 *******

@@ -35,8 +35,7 @@ import subprocess
 import importlib
 import yaml
 import threading
-import multiprocessing
-import pkg_resources
+from .._metadata import get_distribution
 from nltk import download
 from textwrap import dedent
 from sklearn.base import TransformerMixin, BaseEstimator
@@ -734,17 +733,18 @@ def _log_subprocess_output(process):
 
 def missing_requirements(reqs):
     queue = []
-    pool = multiprocessing.Pool(4)
     for req in reqs:
-        res = pool.apply_async(pkg_resources.get_distribution, (req,))
-        queue.append((req, res))
+        try:
+            queue.append((req, get_distribution(req)))
+        except Exception:
+            queue.append((req, None))
     missing = []
     installed = []
-    for req, job in queue:
-        try:
-            installed.append(job.get(1))
-        except Exception:
+    for req, dist in queue:
+        if dist is None:
             missing.append(req)
+        else:
+            installed.append(dist)
     return installed, missing
 
 def list_dependencies(*plugins):

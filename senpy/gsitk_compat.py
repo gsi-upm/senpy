@@ -17,7 +17,9 @@
 import logging
 import os
 
-from pkg_resources import parse_version, get_distribution, DistributionNotFound
+from packaging.version import parse as parse_version
+
+from ._metadata import get_distribution, PackageNotFoundError
 
 logger = logging.getLogger(__name__)
 
@@ -58,7 +60,7 @@ try:
         return manager.prepare_datasets(ds, *args, **kwargs)
 
 
-except (DistributionNotFound, ImportError) as err:
+except (PackageNotFoundError, ImportError) as err:
     logger.debug('Error importing GSITK: {}'.format(err))
     logger.warning(IMPORTMSG)
     GSITK_AVAILABLE = False

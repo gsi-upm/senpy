@@ -113,7 +113,12 @@ class WNAffect(EmotionPlugin, ShelfMixin):
         self._total_synsets = self.sh['total_synsets']
 
         self._wn16_path = self.wn16_path
-        self._wn16 = WordNetCorpusReader(self.find_file(self._wn16_path), nltk.data.find(self.find_file(self._wn16_path)))
+        wn16_dir = self.find_file(self._wn16_path)
+        wn_data_root = os.path.dirname(os.path.dirname(wn16_dir))
+        if wn_data_root not in nltk.data.path:
+            nltk.data.path.insert(0, wn_data_root)
+        wn16_pointer = nltk.data.find(self._wn16_path)
+        self._wn16 = WordNetCorpusReader(wn16_dir, wn16_pointer)
 
 
     def deactivate(self, *args, **kwargs):
