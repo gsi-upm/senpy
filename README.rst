@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 .. image:: img/header.png
    :width: 100%
    :target: http://senpy.gsi.upm.es
