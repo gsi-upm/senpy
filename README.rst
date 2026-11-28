@@ -1,3 +1,6 @@
+Failed to create stream fd: Operation not permitted
+Failed to create stream fd: Operation not permitted
+Failed to create stream fd: Operation not permitted
 .. image:: img/header.png
    :width: 100%
    :target: http://senpy.gsi.upm.es
@@ -105,6 +108,15 @@ Testing
 
     python -m pip install -r requirements.txt -r test-requirements.txt
     python -m pytest
+
+``test-requirements.txt`` includes the ``noop`` package used by the plugin
+installation test; install it before running the suite. The tests for optional
+emotion plugins also need external resources: the DepecheMood plugin downloads
+its English lexicon from the upstream repository, and the WNAffect plugin needs
+WordNet-Affect and WordNet data. Install these resources before running the
+full suite; their sources and setup commands are documented in each plugin's
+README. They are not bundled with Senpy. NLTK resources must be installed in a
+user-owned data directory and available through ``NLTK_DATA`` when needed.
 
 The CI job that exercises the optional evaluation plugins also installs
 ``extra-requirements.txt`` before running the suite.
