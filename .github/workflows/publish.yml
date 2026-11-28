@@ -1,6 +1,7 @@
 name: Test and publish Senpy to PyPI
 
 on:
+  pull_request:
   push:
     tags:
       - '[0-9]*.[0-9]*.[0-9]*'
@@ -53,6 +54,7 @@ jobs:
         run: python -m pytest
 
   build:
+    if: github.event_name == 'push'
     name: Build distribution
     needs: test
     runs-on: ubuntu-22.04
@@ -85,6 +87,7 @@ jobs:
           path: dist/
 
   publish:
+    if: github.event_name == 'push'
     name: Publish to PyPI
     needs: build
     runs-on: ubuntu-22.04
@@ -104,6 +107,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
 
   verify:
+    if: github.event_name == 'push'
     name: Verify published package
     needs: publish
     runs-on: ubuntu-22.04
