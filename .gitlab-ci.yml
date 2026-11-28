@@ -85,32 +85,6 @@ testpy310:
     - pip install -r requirements.txt -r test-requirements.txt -r extra-requirements.txt
     - python setup.py test
 
-push_pypi:
-  only:
-    - tags
-  tags:
-    - docker
-  image: python:3.10
-  stage: publish
-  script:
-    - echo $CI_COMMIT_TAG > senpy/VERSION
-    - pip install twine
-    - python setup.py sdist bdist_wheel
-    - TWINE_PASSWORD=$PYPI_PASSWORD TWINE_USERNAME=$PYPI_USERNAME python -m twine upload dist/*
-
-check_pypi:
-  only:
-    - tags
-  tags:
-    - docker
-  image: python:3.10
-  stage: deploy
-  script:
-    - pip install senpy==$CI_COMMIT_TAG
-  # Allow PYPI to update its index before we try to install 
-  when: delayed
-  start_in: 10 minutes
-
 latest-demo:
   only:
     refs:
