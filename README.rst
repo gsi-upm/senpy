@@ -109,10 +109,12 @@ Testing
 ``test-requirements.txt`` includes the ``noop`` package used by the plugin
 installation test; install it before running the suite. The tests for optional
 emotion plugins also need external resources: the DepecheMood plugin downloads
-its English lexicon from the upstream repository, and the WNAffect plugin needs
-WordNet-Affect and WordNet data. Install these resources before running the
-full suite; their sources and setup commands are documented in each plugin's
-README. They are not bundled with Senpy. NLTK resources must be installed in a
+its English lexicon from the DepecheMood GitHub repository
+(https://github.com/marcoguerini/DepecheMood). The upstream README limits use
+to research and asks users to cite its publications; Senpy does not bundle the
+lexicon. The WNAffect plugin needs WordNet-Affect and WordNet data. Install
+these resources before running the full suite; their sources and setup commands
+are documented in each plugin's README. NLTK resources must be installed in a
 user-owned data directory and available through ``NLTK_DATA`` when needed.
 
 The CI job that exercises the optional evaluation plugins also installs
