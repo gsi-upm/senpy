@@ -6,8 +6,8 @@
   :target: http://senpy.readthedocs.io/en/latest/
 .. image:: https://badge.fury.io/py/senpy.svg
   :target: https://badge.fury.io/py/senpy
-.. image:: https://travis-ci.org/gsi-upm/senpy.svg
-  :target: https://github.com/gsi-upm/senpy/senpy/tree/master
+.. image:: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml/badge.svg?branch=master
+  :target: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml
 .. image:: https://img.shields.io/pypi/l/requests.svg
   :target: https://lab.gsi.upm.es/senpy/senpy/
 
