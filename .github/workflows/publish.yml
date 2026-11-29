@@ -1,0 +1,136 @@
+name: Test and publish Senpy to PyPI
+
+on:
+  pull_request:
+  push:
+    tags:
+      - '[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test Senpy and optional emotion plugins
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      SENPY_STRICT: "true"
+      SENPY_DATA: ${{ runner.temp }}/senpy-data
+      NLTK_DATA: ${{ runner.temp }}/nltk_data
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+
+      - name: Install Senpy and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r test-requirements.txt -r extra-requirements.txt
+
+      - name: Prepare optional plugin resources
+        run: |
+          mkdir -p "$SENPY_DATA" "$NLTK_DATA" senpy/plugins/emotion/wnaffect/data
+          wget -O senpy/plugins/emotion/wnaffect/data/a-hierarchy.xml \
+            https://raw.githubusercontent.com/dmeoli/WNAffect/master/src/main/resources/a-hierarchy.xml
+          wget -O senpy/plugins/emotion/wnaffect/data/a-synsets.xml \
+            https://raw.githubusercontent.com/larsmans/wordnet-domains-sentiwords/master/wn-domains/wn-affect-1.1/a-synsets.xml
+          wget -O "$RUNNER_TEMP/wn16.unix.tar.gz" \
+            https://wordnetcode.princeton.edu/1.6/wn16.unix.tar.gz
+          tar -xzf "$RUNNER_TEMP/wn16.unix.tar.gz" -C senpy/plugins/emotion/wnaffect/data
+          mv senpy/plugins/emotion/wnaffect/data/wordnet-1.6 \
+            senpy/plugins/emotion/wnaffect/data/wordnet1.6
+          python -m nltk.downloader -d "$NLTK_DATA" \
+            stopwords wordnet averaged_perceptron_tagger averaged_perceptron_tagger_eng
+          chmod -R go-w "$NLTK_DATA" senpy/plugins/emotion/wnaffect/data
+
+      - name: Run the complete test suite
+        run: python -m pytest
+
+  build:
+    if: github.event_name == 'push'
+    name: Build distribution
+    needs: test
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+
+      - name: Set package version from release tag
+        shell: bash
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          printf '%s\n' "$GITHUB_REF_NAME" > senpy/VERSION
+
+      - name: Build wheel and source archive
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+
+      - name: Save distribution files
+        uses: actions/upload-artifact@v5
+        with:
+          name: senpy-distributions
+          path: dist/
+
+  publish:
+    if: github.event_name == 'push'
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-22.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/senpy/
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distribution files
+        uses: actions/download-artifact@v6
+        with:
+          name: senpy-distributions
+          path: dist/
+
+      - name: Publish with PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  verify:
+    if: github.event_name == 'push'
+    name: Verify published package
+    needs: publish
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+
+      - name: Install the tagged version from PyPI
+        shell: bash
+        run: |
+          version="$GITHUB_REF_NAME"
+          target="$RUNNER_TEMP/senpy-installed"
+          installed=0
+          for attempt in {1..20}; do
+            if python -m pip install --no-cache-dir --target "$target" "senpy==$version"; then
+              installed=1
+              break
+            fi
+            sleep 30
+          done
+          test "$installed" -eq 1
+          cd "$RUNNER_TEMP"
+          PYTHONPATH="$target" python -c \
+            'import os, senpy; expected=os.environ["GITHUB_REF_NAME"]; assert senpy.__version__ == expected, (senpy.__version__, expected); print(senpy.__version__)'

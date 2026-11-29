@@ -120,6 +120,25 @@ user-owned data directory and available through ``NLTK_DATA`` when needed.
 The CI job that exercises the optional evaluation plugins also installs
 ``extra-requirements.txt`` before running the suite.
 
+Releasing to PyPI
+*****************
+
+Stable releases use plain semantic-version tags such as ``1.1.1`` (without a
+``v`` prefix). Pushing a version tag to GitHub runs
+``.github/workflows/publish.yml``: the workflow runs the test suite, builds
+the source archive and wheel, publishes them to PyPI, and verifies that the
+tagged version can be installed.
+
+Before the first release through GitHub, configure PyPI Trusted Publishing for
+the existing ``senpy`` project with owner ``gsi-upm``, repository ``senpy``,
+workflow ``publish.yml``, and GitHub environment ``pypi``. In GitHub
+repository settings, create the ``pypi`` environment and require maintainer
+approval before its deployment. No PyPI API token is stored in GitHub.
+
+GitLab continues to build and publish the Docker images on tags. It no longer
+uploads the Python package to PyPI or performs the delayed PyPI installation
+check; those steps are handled by the GitHub workflow.
+
 Running
 *******
 This command will run the senpy server listening on localhost:5000
