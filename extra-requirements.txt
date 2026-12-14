@@ -1,6 +1,5 @@
 gsitk>0.1.9.1
 flask_cors==3.0.10
-Pattern @ git+https://github.com/clips/pattern.git@fafa0e6
 lxml==4.9.3
 pandas>=2.2.2,<3
 textblob==0.17.1
