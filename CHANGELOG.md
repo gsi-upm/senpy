@@ -83,7 +83,7 @@ e.g.
 * Configurable logging format.
 * Added default terse keys for the most common classes (entry, sentiment, emotion...).
 * Flag parameters (boolean) are set to true even when no value is added (e.g. `&verbose` is the same as `&verbose=true`).
-* Plugin and parameter descriptions are now formatted with (showdown)[https://github.com/showdownjs/showdown].
+* Plugin and parameter descriptions are now formatted with (showdown)[https://github.com/showdown/showdown].
 * The web UI requests extra_parameters from the server. This is useful for pipelines. See #52
 * First batch of semantic tests (using SPARQL)
 * `Plugin.path()` method to get a file path from a relative path (using the senpy data folder)
@@ -94,10 +94,9 @@ e.g.
 * Other outputs are terse by default. This means some properties are now hidden unless verbose is set.
 * `sentiments` and `emotions` are now `marl:hasOpinion` and `onyx:hasEmotionSet`, respectively.
 * Nicer logging format
-* Context aliases (e.g. `sentiments` and `emotions`) have been replaced with the original properties (e.g. `marl:hasOpinion` and `onyx:hasEmotionSet**), to use aliases, pass the `aliases**` parameter.
+* Context aliases (e.g. `sentiments` and `emotions` properties) have been replaced with the original properties (e.g. `marl:hasOpinion` and `onyx:hasEmotionSet**), to use aliases, pass the `aliases**` parameter.
 * Several UI improvements
   * Dedicated tab for plugins
-  * Parameters are requested from the server and displayed in the UI.
   * The format of the response is selected by clicking on a tab instead of selecting from a drop-down
   * List of examples
   * Bootstrap v4
