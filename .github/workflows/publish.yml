@@ -39,9 +39,7 @@ jobs:
 
       - name: Prepare optional plugin resources
         run: |
-          mkdir -p "$SENPY_DATA/Dictionary" "$NLTK_DATA" senpy/plugins/emotion/wnaffect/data
-          wget -O "$SENPY_DATA/Dictionary/ANEW2010All.txt" \
-            https://raw.githubusercontent.com/hcorona/SMC2015/master/resources/ANEW2010All.txt
+          mkdir -p "$SENPY_DATA" "$NLTK_DATA" senpy/plugins/emotion/wnaffect/data
           wget -O senpy/plugins/emotion/wnaffect/data/a-hierarchy.xml \
             https://raw.githubusercontent.com/dmeoli/WNAffect/master/src/main/resources/a-hierarchy.xml
           wget -O senpy/plugins/emotion/wnaffect/data/a-synsets.xml \
