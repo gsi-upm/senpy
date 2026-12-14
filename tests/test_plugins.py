@@ -21,6 +21,7 @@ import os
 import pickle
 import shutil
 import tempfile
+import warnings
 
 from unittest import TestCase, skipIf
 from senpy.models import Results, Entry, EmotionSet, Emotion, Plugins
@@ -387,19 +388,38 @@ class PluginsTest(TestCase):
 
 def make_mini_test(fpath):
     def mini_test(self):
-        for plugin in plugins.from_path(fpath, install=True, strict=config.strict):
-            try:
-                plugin.test()
-            except OSError as exc:
-                missing_resource = str(exc).startswith("File does not exist:")
-                optional = str(plugin.get('optional', 'false')).lower() in (
-                    'true', 't', '1'
+        if fpath.endswith('.senpy'):
+            info = plugins.parse_plugin_info(fpath)
+            optional = str(info.get('optional', 'false')).lower() in (
+                'true', 't', '1'
+            )
+            resources = list(info.get('test_resources', []))
+            for field in info.get('test_resource_fields', []):
+                if info.get(field):
+                    resources.append(info[field])
+
+            roots = [
+                config.data_folder,
+                os.path.dirname(fpath),
+                os.path.join(os.path.dirname(fpath), 'data')
+            ]
+            missing = [
+                resource for resource in resources
+                if not any(
+                    os.path.isfile(os.path.abspath(os.path.join(root, resource)))
+                    for root in roots if root
                 )
-                if optional and missing_resource:
-                    self.skipTest(
-                        "Optional plugin resource is not installed: {}".format(exc)
-                    )
-                raise
+            ]
+            if optional and missing:
+                message = (
+                    "Skipping optional plugin test; missing external resource(s): "
+                    + ", ".join(missing)
+                )
+                warnings.warn(message, RuntimeWarning)
+                self.skipTest(message)
+
+        for plugin in plugins.from_path(fpath, install=True, strict=config.strict):
+            plugin.test()
     return mini_test
 
 
