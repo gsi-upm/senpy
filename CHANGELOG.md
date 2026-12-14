@@ -9,11 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 * Constrain NumPy below 2 for the optional evaluation dependencies, avoiding the binary incompatibility between pandas 2.1.1 and NumPy 2.
 
-## [1.2.2] - 2026-12-14
-
-### Fixed
-* Install the optional Pattern dependency from its upstream Python 3.10-compatible 3.7 beta source revision so the complete test suite can install its optional-plugin dependencies.
-
 ## [1.2.1] - 2026-12-14
 
 ### Fixed
@@ -69,12 +64,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Objects can control the keys that will be used in `serialize`/`jsonld`/`as_dict` by specifying a list of keys in `terse_keys`.
 e.g.
 ```python
->>> class BaseModel(senpy.models.BaseModel):
+>>> class MyModel(senpy.models.BaseModel):
 ...   _terse_keys = ['visible']
 ...   invisible = 5
 ...   visible = 1
 ...
->>> m = BaseModel(id='testing')
+>>> m = MyModel(id='testing')
 >>> m.jsonld()
 {'invisible': 5, 'visible': 1, '@id': 'testing'}
 >>> m.jsonld(verbose=False)
@@ -83,7 +78,7 @@ e.g.
 * Configurable logging format.
 * Added default terse keys for the most common classes (entry, sentiment, emotion...).
 * Flag parameters (boolean) are set to true even when no value is added (e.g. `&verbose` is the same as `&verbose=true`).
-* Plugin and parameter descriptions are now formatted with (showdown)[https://github.com/showdown/showdown].
+* Plugin and parameter descriptions are now formatted with (showdown)[https://github.com/showdownjs/showdown].
 * The web UI requests extra_parameters from the server. This is useful for pipelines. See #52
 * First batch of semantic tests (using SPARQL)
 * `Plugin.path()` method to get a file path from a relative path (using the senpy data folder)
@@ -94,11 +89,12 @@ e.g.
 * Other outputs are terse by default. This means some properties are now hidden unless verbose is set.
 * `sentiments` and `emotions` are now `marl:hasOpinion` and `onyx:hasEmotionSet`, respectively.
 * Nicer logging format
-* Context aliases (e.g. `sentiments` and `emotions` properties) have been replaced with the original properties (e.g. `marl:hasOpinion` and `onyx:hasEmotionSet**), to use aliases, pass the `aliases**` parameter.
+* Context aliases (e.g. `sentiments` and `emotions` properties) have been replaced with the original properties (e.g. `marl:hasOpinion` and `onyx:hasEmotionSet**), to use aliases, pass the `aliases** parameter.
 * Several UI improvements
-  * Dedicated tab for plugins
+  * Dedicated tab to show the list of plugins
+  * URLs in plugin descriptions are shown as links
   * The format of the response is selected by clicking on a tab instead of selecting from a drop-down
-  * List of examples
+  * list of examples
   * Bootstrap v4
 * RandEmotion and RandSentiment are no longer included in the base set of plugins
 * The `--plugin-folder` option can be used more than once, and every folder will be added to the app.
@@ -109,3 +105,4 @@ e.g.
 ### Fixed
 * Plugin descriptions are now dedented when they are extracted from the docstring.
 ### Security
+
