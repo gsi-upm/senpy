@@ -129,7 +129,7 @@ html_theme_options = {
     'logo': 'header.png',
     'github_user': 'gsi-upm',
     'github_repo': 'senpy',
-    'github_banner': True,
+    'github_banner': False,
     'sidebar_collapse': True,
 }
 
