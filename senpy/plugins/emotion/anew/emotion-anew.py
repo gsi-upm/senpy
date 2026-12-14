@@ -91,24 +91,31 @@ class ANEW(EmotionPlugin):
 
     def activate(self, *args, **kwargs):
         self._stopwords = stopwords.words('english')
-        dictionary={}
-        dictionary['es'] = {}
-        with self.open(self.anew_path_es,'r') as tabfile:
-            reader = csv.reader(tabfile, delimiter='\t')
-            for row in reader:
-                dictionary['es'][row[2]]={}
-                dictionary['es'][row[2]]['V']=row[3]
-                dictionary['es'][row[2]]['A']=row[5]
-                dictionary['es'][row[2]]['D']=row[7]
-        dictionary['en'] = {}
-        with self.open(self.anew_path_en,'r') as tabfile:
-            reader = csv.reader(tabfile, delimiter='\t')
-            for row in reader:
-                dictionary['en'][row[0]]={}
-                dictionary['en'][row[0]]['V']=row[2]
-                dictionary['en'][row[0]]['A']=row[4]
-                dictionary['en'][row[0]]['D']=row[6]
-        self._dictionary = dictionary
+        # Load each language lexicon on demand. This lets deployments use only
+        # the dictionaries they have obtained and are licensed to use.
+        self._dictionary = {}
+
+    def _get_dictionary(self, lang):
+        if lang not in ('es', 'en'):
+            raise ValueError("ANEW supports only 'es' and 'en'")
+
+        if lang not in self._dictionary:
+            path = self.anew_path_es if lang == 'es' else self.anew_path_en
+            dictionary = {}
+            with self.open(path, 'r') as tabfile:
+                reader = csv.reader(tabfile, delimiter='\\t')
+                for row in reader:
+                    if lang == 'es':
+                        dictionary[row[2]] = {
+                            'V': row[3], 'A': row[5], 'D': row[7]
+                        }
+                    else:
+                        dictionary[row[0]] = {
+                            'V': row[2], 'A': row[4], 'D': row[6]
+                        }
+            self._dictionary[lang] = dictionary
+
+        return self._dictionary[lang]
 
     def _my_preprocessor(self, text):
 
@@ -184,7 +191,7 @@ class ANEW(EmotionPlugin):
         text_input = entry.text
 
         text = self._my_preprocessor(text_input)
-        dictionary = self._dictionary[params['language']]
+        dictionary = self._get_dictionary(params['language'])
 
         feature_set=self._extract_features(text, dictionary, params['language'])
 
