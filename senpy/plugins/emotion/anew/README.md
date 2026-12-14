@@ -1,36 +1,37 @@
 # emotion-anew plugin
 
-This optional plugin uses the ANEW affective lexicon to estimate valence,
-arousal, and dominance (VAD) for English or Spanish text.
+This optional plugin estimates valence, arousal, and dominance (VAD) from the
+ANEW affective lexicon for English or Spanish text.
 
 ## Install
 
-The plugin code is included with Senpy. Install Senpy as described in the
-[main README](https://github.com/gsi-upm/senpy#installation).
+The plugin code is included with Senpy. The ANEW dictionary itself is an
+external resource: it is not included in this repository or distributed with
+the package.
 
-## Lexicon data
-
-The lexicons are external resources and are not bundled with Senpy. The plugin
-loads the dictionary for the requested language only.
-
-For English, download
-[ANEW2010All.txt](https://raw.githubusercontent.com/hcorona/SMC2015/master/resources/ANEW2010All.txt)
-and place it at:
+If you have authorized access to the English `ANEW2010All.txt` file, place it
+in the Senpy data directory at:
 
 ```text
 $SENPY_DATA/Dictionary/ANEW2010All.txt
 ```
 
-For Spanish, obtain the Spanish ANEW adaptation by Redondo et al. and place the
-tab-separated file at:
+Alternatively, set the local path in
+`senpy/plugins/emotion/anew/emotion-anew.senpy`:
 
-```text
-$SENPY_DATA/Dictionary/Redondo(2007).csv
+```yaml
+path_to_anew: /path/to/dependencies/ANEW2010All.txt
 ```
 
-You also need the NLTK `stopwords` resource. See the
-[Senpy installation and testing instructions](https://github.com/gsi-upm/senpy#testing)
-for setting `SENPY_DATA` and installing NLTK resources.
+For Spanish, the plugin uses the Redondo adaptation at
+`$SENPY_DATA/Dictionary/Redondo(2007).csv`. This file must be obtained
+separately. You can set a different local path with `path_to_anew_es`.
+
+The plugin loads the dictionary only when a request uses its language. If the
+requested dictionary is missing, the plugin cannot analyze that language.
+The automated tests check for external data before installing or testing this
+optional plugin; when data are absent, they emit a warning and skip the
+plugin-specific test.
 
 ## Usage
 
