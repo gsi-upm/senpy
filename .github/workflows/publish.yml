@@ -16,9 +16,12 @@ jobs:
     timeout-minutes: 45
     env:
       SENPY_STRICT: "true"
-      SENPY_DATA: ${{ runner.temp }}/senpy-data
-      NLTK_DATA: ${{ runner.temp }}/nltk_data
     steps:
+      - name: Configure temporary test data paths
+        run: |
+          echo "SENPY_DATA=$RUNNER_TEMP/senpy-data" >> "$GITHUB_ENV"
+          echo "NLTK_DATA=$RUNNER_TEMP/nltk_data" >> "$GITHUB_ENV"
+
       - name: Check out source
         uses: actions/checkout@v6
         with:
