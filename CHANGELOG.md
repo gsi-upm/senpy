@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-14
+
+### Added
+* Bundled code for additional community plugins; plugins that need external or licensed resources document how to obtain them.
+* A strict startup mode and optional-plugin handling, plus a shelf option for ignoring pickling errors.
+
+### Changed
+* Resolve plugin requirements with `importlib.metadata` and PEP 508 specifiers.
+* Select the data directory from the explicit argument, `SENPY_DATA`, or current directory, in that order.
+* Update WordNet-Affect resource lookup for local WordNet 1.6 data and current NLTK validation.
+* Document the external DepecheMood and WordNet-Affect resources and their setup.
+
+### Removed
+* Replace the `--only-install`, `--only-test`, and `--only-list` flags with `--no-run` and the corresponding install, test, and dependency options.
+
 ## [Unreleased]
 ### Added
 * The code of many senpy community plugins have been included by default. However, additional files (e.g., licensed data) and/or installing additional dependencies may be necessary for some plugins. Read each plugin's documentation for more information.
