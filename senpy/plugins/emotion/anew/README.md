@@ -1,60 +1,44 @@
-# Plugin emotion-anew 
+# emotion-anew plugin
 
-This plugin consists on an **emotion classifier** that detects six possible emotions:
-- Anger : general-dislike.
-- Fear : negative-fear.
-- Disgust : shame.
-- Joy : gratitude, affective, enthusiasm, love, joy, liking.
-- Sadness : ingrattitude, daze, humlity, compassion, despair, anxiety, sadness.
-- Neutral: not detected a particulary emotion. 
+This optional plugin uses the ANEW affective lexicon to estimate valence,
+arousal, and dominance (VAD) for English or Spanish text.
 
-The plugin uses **ANEW lexicon** dictionary to calculate VAD (valence-arousal-dominance) of the sentence and determinate which emotion is closer to this value. To do this comparision, it is defined that each emotion has a centroid, calculated according to this article: http://www.aclweb.org/anthology/W10-0208. 
+## Install
 
-The plugin is going to look for the words in the sentence that appear in the ANEW dictionary and calculate the average VAD score for the sentence. Once this score is calculated, it is going to seek the emotion that is closest to this value.
+The plugin code is included with Senpy. Install Senpy as described in the
+[main README](https://github.com/gsi-upm/senpy#installation).
 
-The response of this plugin uses [Onyx ontology](https://www.gsi.dit.upm.es/ontologies/onyx/) developed at GSI UPM, to express the information.
+## Lexicon data
 
-## Installation
+The lexicons are external resources and are not bundled with Senpy. The plugin
+loads the dictionary for the requested language only.
 
-* Download
-```
-git clone https://lab.cluster.gsi.dit.upm.es/senpy/emotion-anew.git
-```
-* Get data
-```
-cd emotion-anew
-git submodule update --init --recursive
-```
-* Run
-```
-docker run -p 5000:5000 -v $PWD:/plugins gsiupm/senpy:python2.7 -f /plugins
+For English, download
+[ANEW2010All.txt](https://raw.githubusercontent.com/hcorona/SMC2015/master/resources/ANEW2010All.txt)
+and place it at:
+
+```text
+$SENPY_DATA/Dictionary/ANEW2010All.txt
 ```
 
-## Data format
+For Spanish, obtain the Spanish ANEW adaptation by Redondo et al. and place the
+tab-separated file at:
 
-`data/Corpus/affective-isear.tsv` contains data from ISEAR Databank: http://emotion-research.net/toolbox/toolboxdatabase.2006-10-13.2581092615 
-
-##Usage
-
-Params accepted:
-- Language: English (en) and Spanish (es).
-- Input: input text to analyse.
-
-
-Example request: 
-```
-http://senpy.cluster.gsi.dit.upm.es/api/?algo=emotion-anew&language=en&input=I%20love%20Madrid
+```text
+$SENPY_DATA/Dictionary/Redondo(2007).csv
 ```
 
-Example respond: This plugin follows the standard for the senpy plugin response. For more information, please visit [senpy documentation](http://senpy.readthedocs.io). Specifically, NIF API section.
-# Known issues
+You also need the NLTK `stopwords` resource. See the
+[Senpy installation and testing instructions](https://github.com/gsi-upm/senpy#testing)
+for setting `SENPY_DATA` and installing NLTK resources.
 
-- To obtain Anew dictionary you can download from here: <https://github.com/hcorona/SMC2015/blob/master/resources/ANEW2010All.txt> 
+## Usage
 
-- This plugin only supports **Python2**
+The plugin accepts `language=en` or `language=es`. For example:
 
+```text
+/api/?algorithm=emotion-anew&language=en&input=I%20love%20Madrid
+```
 
-![alt GSI Logo][logoGSI]
-
-[logoES]: https://www.gsi.dit.upm.es/ontologies/onyx/img/eurosentiment_logo.png "EuroSentiment logo"
-[logoGSI]: http://www.gsi.dit.upm.es/images/stories/logos/gsi.png "GSI Logo"
+The response uses the [Onyx ontology](https://www.gsi.upm.es/ontologies/onyx/)
+to represent emotion dimensions.
