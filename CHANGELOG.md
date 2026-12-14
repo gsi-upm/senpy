@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.7] - 2026-12-14
+
+### Fixed
+* Remove a VCS dependency URL from PyPI extras metadata and keep it in the optional ANEW plugin metadata.
+
 ## [1.2.6] - 2026-12-14
 
 ### Fixed
