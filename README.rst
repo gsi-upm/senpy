@@ -109,10 +109,11 @@ Testing
 ``test-requirements.txt`` includes the ``noop`` package used by the plugin
 installation test. Some optional plugins require external or licensed data.
 The test suite skips an optional plugin's plugin-specific test when its required
-resource is absent; the core tests still run. The CI workflow downloads the
-English ANEW lexicon for its tests. Spanish ANEW, DepecheMood, and WNAffect
-resources are not bundled; each plugin README documents where to obtain and
-configure its data. NLTK resources must be installed in a user-owned data
+resource is absent; the core tests still run. ANEW dictionaries, DepecheMood, and WNAffect data are not bundled. The
+ANEW plugin README explains how to configure a locally available dictionary.
+Tests check for external plugin resources before installing those optional
+plugins; when a required file is absent, they emit a warning and skip that
+plugin-specific test. NLTK resources must be installed in a user-owned data
 directory and made available through ``NLTK_DATA`` when required.
 
 The CI job also installs ``extra-requirements.txt`` before running the suite.
