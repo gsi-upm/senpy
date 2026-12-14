@@ -1,6 +1,13 @@
 ---
 module: emotion-anew
 optional: true
+# If configured, use a local ANEW dictionary path instead of SENPY_DATA.
+# path_to_anew: /path/to/dependencies/ANEW2010All.txt
+# The test runner checks this external resource before installing the plugin.
+test_resources:
+- Dictionary/ANEW2010All.txt
+test_resource_fields:
+- path_to_anew
 requirements:
 - numpy
 - pandas
