@@ -179,7 +179,6 @@ Just use the example Procfile in this repository, or build your own.
 
 
 For more information, see the `Senpy documentation <https://senpy.readthedocs.io/en/latest/>`_.
-------------------------------------------------------------------------------------
 
 
 Python 2.x compatibility
