@@ -100,7 +100,10 @@ class ANEW(EmotionPlugin):
             raise ValueError("ANEW supports only 'es' and 'en'")
 
         if lang not in self._dictionary:
-            path = self.anew_path_es if lang == 'es' else self.anew_path_en
+            if lang == 'es':
+                path = self.get('path_to_anew_es', self.anew_path_es)
+            else:
+                path = self.get('path_to_anew', self.anew_path_en)
             dictionary = {}
             with self.open(path, 'r') as tabfile:
                 reader = csv.reader(tabfile, delimiter='\\t')
