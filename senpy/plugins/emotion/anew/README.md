@@ -7,7 +7,8 @@ ANEW affective lexicon for English or Spanish text.
 
 The plugin code is included with Senpy. The ANEW dictionary itself is an
 external resource: it is not included in this repository or distributed with
-the package.
+the package. When this plugin is installed, Senpy obtains its Pattern parser
+dependency from the pinned upstream source specified in the plugin metadata.
 
 If you have authorized access to the English `ANEW2010All.txt` file, place it
 in the Senpy data directory at:
