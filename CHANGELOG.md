@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.4] - 2026-12-14
+
+### Changed
+* Update the optional analysis dependencies to a current pandas 2.x release range.
+
+### Fixed
+* Load the requested ANEW language dictionary on demand, so the English plugin does not require the separate Spanish data file.
+* Prepare the English ANEW lexicon in CI and skip optional plugin-specific tests only when their external data files are unavailable.
+* Replace outdated README links and update testing instructions.
+
 ## [1.2.3] - 2026-12-14
 
 ### Fixed
