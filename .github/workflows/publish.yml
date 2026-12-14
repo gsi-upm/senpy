@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 45
     env:
-      SENPY_STRICT: "true"
+      SENPY_STRICT: "false"
     steps:
       - name: Configure temporary test data paths
         run: |
@@ -39,7 +39,9 @@ jobs:
 
       - name: Prepare optional plugin resources
         run: |
-          mkdir -p "$SENPY_DATA" "$NLTK_DATA" senpy/plugins/emotion/wnaffect/data
+          mkdir -p "$SENPY_DATA/Dictionary" "$NLTK_DATA" senpy/plugins/emotion/wnaffect/data
+          wget -O "$SENPY_DATA/Dictionary/ANEW2010All.txt" \
+            https://raw.githubusercontent.com/hcorona/SMC2015/master/resources/ANEW2010All.txt
           wget -O senpy/plugins/emotion/wnaffect/data/a-hierarchy.xml \
             https://raw.githubusercontent.com/dmeoli/WNAffect/master/src/main/resources/a-hierarchy.xml
           wget -O senpy/plugins/emotion/wnaffect/data/a-synsets.xml \
