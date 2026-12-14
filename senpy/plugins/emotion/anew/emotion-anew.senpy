@@ -15,5 +15,5 @@ requirements:
 - scipy
 - scikit-learn
 - textblob
-- pattern
+- "Pattern @ git+https://github.com/clips/pattern.git@fafa0e6"
 - lxml
