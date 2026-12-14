@@ -1,9 +1,9 @@
 .. image:: img/header.png
    :width: 100%
-   :target: http://senpy.gsi.upm.es
+   :target: https://senpy.gsi.upm.es
 
 .. image:: https://readthedocs.org/projects/senpy/badge/?version=latest
-  :target: http://senpy.readthedocs.io/en/latest/
+  :target: https://senpy.readthedocs.io/en/latest/
 .. image:: https://badge.fury.io/py/senpy.svg
   :target: https://badge.fury.io/py/senpy
 .. image:: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml/badge.svg?branch=master
@@ -19,7 +19,7 @@ Have you ever wanted to turn your sentiment analysis algorithms into a service?
 With Senpy, now you can.
 It provides all the tools so you just have to worry about improving your algorithms:
 
-`See it in action. <http://senpy.gsi.upm.es/>`_
+`See it in action. <https://senpy.gsi.upm.es/>`_
 
 Installation
 ------------
@@ -37,7 +37,7 @@ Alternatively, you can use the development version:
  
 .. code:: bash
 
-   git clone http://github.com/gsi-upm/senpy
+   git clone https://github.com/gsi-upm/senpy
    cd senpy
    pip install --user .
 
@@ -107,18 +107,15 @@ Testing
     python -m pytest
 
 ``test-requirements.txt`` includes the ``noop`` package used by the plugin
-installation test; install it before running the suite. The tests for optional
-emotion plugins also need external resources: the DepecheMood plugin downloads
-its English lexicon from the DepecheMood GitHub repository
-(https://github.com/marcoguerini/DepecheMood). The upstream README limits use
-to research and asks users to cite its publications; Senpy does not bundle the
-lexicon. The WNAffect plugin needs WordNet-Affect and WordNet data. Install
-these resources before running the full suite; their sources and setup commands
-are documented in each plugin's README. NLTK resources must be installed in a
-user-owned data directory and available through ``NLTK_DATA`` when needed.
+installation test. Some optional plugins require external or licensed data.
+The test suite skips an optional plugin's plugin-specific test when its required
+resource is absent; the core tests still run. The CI workflow downloads the
+English ANEW lexicon for its tests. Spanish ANEW, DepecheMood, and WNAffect
+resources are not bundled; each plugin README documents where to obtain and
+configure its data. NLTK resources must be installed in a user-owned data
+directory and made available through ``NLTK_DATA`` when required.
 
-The CI job that exercises the optional evaluation plugins also installs
-``extra-requirements.txt`` before running the suite.
+The CI job also installs ``extra-requirements.txt`` before running the suite.
 
 Releasing to PyPI
 *****************
@@ -180,7 +177,7 @@ Use a free heroku instance to share your service with the world.
 Just use the example Procfile in this repository, or build your own.
 
 
-For more information, check out the `documentation <http://senpy.readthedocs.org>`_.
+For more information, see the `Senpy documentation <https://senpy.readthedocs.io/en/latest/>`_.
 ------------------------------------------------------------------------------------
 
 
