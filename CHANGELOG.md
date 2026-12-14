@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.3] - 2026-12-14
+
+### Fixed
+* Constrain NumPy below 2 for the optional evaluation dependencies, avoiding the binary incompatibility between pandas 2.1.1 and NumPy 2.
+
 ## [1.2.2] - 2026-12-14
 
 ### Fixed
@@ -64,12 +69,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Objects can control the keys that will be used in `serialize`/`jsonld`/`as_dict` by specifying a list of keys in `terse_keys`.
 e.g.
 ```python
->>> class MyModel(senpy.models.BaseModel):
+>>> class BaseModel(senpy.models.BaseModel):
 ...   _terse_keys = ['visible']
 ...   invisible = 5
 ...   visible = 1
 ...
->>> m = senpy.models.BaseModel(id='testing')
+>>> m = BaseModel(id='testing')
 >>> m.jsonld()
 {'invisible': 5, 'visible': 1, '@id': 'testing'}
 >>> m.jsonld(verbose=False)
@@ -89,9 +94,9 @@ e.g.
 * Other outputs are terse by default. This means some properties are now hidden unless verbose is set.
 * `sentiments` and `emotions` are now `marl:hasOpinion` and `onyx:hasEmotionSet`, respectively.
 * Nicer logging format
-* Context aliases (e.g. `sentiments` and `emotions`) have been replaced with the original properties (e.g. `marl:hasOpinion` and `onyx:hasEmotionSet**), to use aliases, pass the `aliases** parameter.
+* Context aliases (e.g. `sentiments` and `emotions`) have been replaced with the original properties (e.g. `marl:hasOpinion` and `onyx:hasEmotionSet**), to use aliases, pass the `aliases**` parameter.
 * Several UI improvements
-  * Dedicated tab to show the list of plugins
+  * Dedicated tab for plugins
   * Parameters are requested from the server and displayed in the UI.
   * The format of the response is selected by clicking on a tab instead of selecting from a drop-down
   * List of examples
