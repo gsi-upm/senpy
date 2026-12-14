@@ -1,6 +1,9 @@
 ---
 module: sentiment-basic
 optional: true
+test_resources:
+- SentiWordNet_3.0.txt
+- unigram_spanish.pickle
 requirements:
 - nltk>=3.0.5
 - scipy>=0.14.0
