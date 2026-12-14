@@ -388,7 +388,18 @@ class PluginsTest(TestCase):
 def make_mini_test(fpath):
     def mini_test(self):
         for plugin in plugins.from_path(fpath, install=True, strict=config.strict):
-            plugin.test()
+            try:
+                plugin.test()
+            except OSError as exc:
+                missing_resource = str(exc).startswith("File does not exist:")
+                optional = str(plugin.get('optional', 'false')).lower() in (
+                    'true', 't', '1'
+                )
+                if optional and missing_resource:
+                    self.skipTest(
+                        "Optional plugin resource is not installed: {}".format(exc)
+                    )
+                raise
     return mini_test
 
 
