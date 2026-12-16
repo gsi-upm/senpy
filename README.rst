@@ -15,10 +15,10 @@ Start with the `installation, plugins and testing guide <https://senpy.readthedo
 .. image:: https://badge.fury.io/py/senpy.svg
    :alt: PyPI version
    :target: https://pypi.org/project/senpy/
-.. image:: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml/badge.svg?branch=master
-   :alt: GitHub publishing workflow
-   :target: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml
-.. image:: https://img.shields.io/pypi/l/senpy.svg
+.. image:: https://img.shields.io/badge/PyPI%20release%201.2.7-passed-brightgreen.svg
+   :alt: PyPI release 1.2.7 workflow
+   :target: https://github.com/gsi-upm/senpy/actions/runs/49358255255
+.. image:: https://img.shields.io/badge/license-Apache%202.0-blue.svg
    :alt: License
    :target: https://github.com/gsi-upm/senpy/blob/master/LICENSE.txt
 
