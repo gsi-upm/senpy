@@ -2,16 +2,26 @@
    :width: 100%
    :target: https://senpy.gsi.upm.es
 
-.. image:: https://readthedocs.org/projects/senpy/badge/?version=latest
-  :target: https://senpy.readthedocs.io/en/latest/
-.. image:: https://badge.fury.io/py/senpy.svg
-  :target: https://badge.fury.io/py/senpy
-.. image:: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml/badge.svg?branch=master
-  :target: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml
-.. image:: https://img.shields.io/pypi/l/requests.svg
-  :target: https://lab.gsi.upm.es/senpy/senpy/
+Senpy documentation
+==================
 
-     
+**`Read the full Senpy documentation <https://senpy.readthedocs.io/en/latest/>`_**
+
+Start with the `installation, plugins and testing guide <https://senpy.readthedocs.io/en/latest/current-usage.html>`_ or the `developer quickstart <https://senpy.readthedocs.io/en/latest/plugins-quickstart.html>`_.
+
+.. image:: https://readthedocs.org/projects/senpy/badge/?version=latest
+   :alt: Read the Docs build status
+   :target: https://senpy.readthedocs.io/en/latest/
+.. image:: https://badge.fury.io/py/senpy.svg
+   :alt: PyPI version
+   :target: https://pypi.org/project/senpy/
+.. image:: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml/badge.svg?branch=master
+   :alt: GitHub publishing workflow
+   :target: https://github.com/gsi-upm/senpy/actions/workflows/publish.yml
+.. image:: https://img.shields.io/pypi/l/senpy.svg
+   :alt: License
+   :target: https://github.com/gsi-upm/senpy/blob/master/LICENSE.txt
+
 Senpy lets you create sentiment analysis web services easily, fast and using a well known API.
 As a bonus, Senpy services use semantic vocabularies (e.g. `NIF <http://persistence.uni-leipzig.org/nlp2rdf/>`_, `Marl <http://www.gsi.upm.es/ontologies/marl>`_, `Onyx <http://www.gsi.upm.es/ontologies/onyx>`_) and formats (turtle, JSON-LD, xml-rdf).
 
