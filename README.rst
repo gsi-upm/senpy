@@ -5,7 +5,7 @@
 Senpy documentation
 ==================
 
-**`Read the full Senpy documentation <https://senpy.readthedocs.io/en/latest/>`_**
+`Read the full Senpy documentation <https://senpy.readthedocs.io/en/latest/>`_
 
 Start with the `installation, plugins and testing guide <https://senpy.readthedocs.io/en/latest/current-usage.html>`_ or the `developer quickstart <https://senpy.readthedocs.io/en/latest/plugins-quickstart.html>`_.
 
