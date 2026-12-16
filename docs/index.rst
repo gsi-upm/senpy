@@ -98,6 +98,7 @@ To get familiar with the concepts behind Senpy, and what it can offer for servic
   demo
   Quickstart.ipynb
   installation
+  current-usage
   conversion
   Evaluation.ipynb
   apischema
